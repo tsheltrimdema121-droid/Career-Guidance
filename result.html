@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="result-box">
+
+<h2>Your Career Dashboard</h2>
+
+<canvas id="chart" height="120"></canvas>
+
+<h2 id="topCareer"></h2>
+<p id="careerExplain"></p>
+
+
+<h3>Skills To Develop</h3>
+<div id="skills"></div>
+
+
+<h3>Companies In Bhutan</h3>
+<div id="companies"></div>
+
+
+<div class="thankyou">
+
+<h2>Thank You</h2>
+
+<p>
+Thank you for participating in this career readiness project.
+Your responses help us understand how prepared students feel
+about their future careers after Grade 12.
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+const params=new URLSearchParams(window.location.search)
+
+let tech=parseInt(params.get("tech")) || 0
+let people=parseInt(params.get("people")) || 0
+let creative=parseInt(params.get("creative")) || 0
+let business=parseInt(params.get("business")) || 0
+
+let total=tech+people+creative+business
+
+if(total==0){total=1}
+
+let techP=Math.round((tech/total)*100)
+let peopleP=Math.round((people/total)*100)
+let creativeP=Math.round((creative/total)*100)
+let businessP=Math.round((business/total)*100)
+
+new Chart(document.getElementById("chart"),{
+
+type:"bar",
+
+data:{
+labels:["Technology","People","Creative","Business"],
+datasets:[{
+label:"Career Match %",
+data:[techP,peopleP,creativeP,businessP]
+}]
+}
+
+})
+
+let scores={
+"Software Developer":techP,
+"HR Specialist":peopleP,
+"Graphic Designer":creativeP,
+"Entrepreneur":businessP
+}
+
+let top=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b)
+
+document.getElementById("topCareer").innerText="Top Career: "+top
+
+const explain={
+"Software Developer":"You enjoy technology and solving complex problems.",
+"HR Specialist":"You enjoy working with people and teamwork.",
+"Graphic Designer":"You have strong creativity and visual skills.",
+"Entrepreneur":"You enjoy business, leadership and innovation."
+}
+
+document.getElementById("careerExplain").innerText=explain[top]
+
+const skills={
+"Software Developer":["Programming","Python","Problem Solving"],
+"HR Specialist":["Communication","Teamwork","Leadership"],
+"Graphic Designer":["Creativity","Design Tools","Visual Thinking"],
+"Entrepreneur":["Leadership","Marketing","Innovation"]
+}
+
+skills[top].forEach(s=>{
+
+let span=document.createElement("span")
+span.className="skill"
+span.innerText=s
+
+document.getElementById("skills").appendChild(span)
+
+})
+
+const companies={
+"Software Developer":["Bhutan Telecom","DrukSmart","Netware Solutions"],
+"HR Specialist":["Tashi Group","Bhutan National Bank","Druk Holding"],
+"Graphic Designer":["Bhutan Broadcasting Service","Kuensel","Tashi Group"],
+"Entrepreneur":["Mountain Hazelnuts","Tashi Group","Druk Holding"]
+}
+
+companies[top].forEach(c=>{
+
+let div=document.createElement("div")
+div.className="company"
+div.innerText=c
+
+document.getElementById("companies").appendChild(div)
+
+})
+
+</script>
+
+</body>
+</html>

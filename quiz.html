@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+<h2>Career Interest Quiz</h2>
+
+<div class="progress-bar">
+<div id="progress"></div>
+</div>
+
+<form id="quizForm">
+
+<label>1. Do you enjoy working with computers?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="tech">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>2. Do you like solving technical problems?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="tech">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>3. Do you enjoy helping people?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="people">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>4. Do you like teamwork?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="people">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>5. Are you creative?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="creative">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>6. Do you like drawing or designing?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="creative">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>7. Do you like business ideas?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="business">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>8. Would you like to start a company?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="business">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>9. Do you enjoy analyzing data?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="tech">Yes</option>
+<option value="none">No</option>
+</select>
+
+<label>10. Do you enjoy leadership?</label>
+<select class="q">
+<option value="">Select</option>
+<option value="business">Yes</option>
+<option value="none">No</option>
+</select>
+
+<button type="button" onclick="calculate()">Submit</button>
+
+</form>
+
+</div>
+
+
+<script>
+
+function calculate(){
+
+let tech=0
+let people=0
+let creative=0
+let business=0
+
+let answers=document.querySelectorAll(".q")
+
+answers.forEach(a=>{
+
+if(a.value=="tech") tech++
+if(a.value=="people") people++
+if(a.value=="creative") creative++
+if(a.value=="business") business++
+
+})
+
+window.location.href=
+`result.html?tech=${tech}&people=${people}&creative=${creative}&business=${business}`
+
+}
+
+</script>
+
+</body>
+</html>
